@@ -1,0 +1,58 @@
+---
+- name: Déploiement Windows Server – DNS et DHCP
+  hosts: windows
+  gather_facts: yes
+
+  collections:
+    - ansible.windows
+    
+  vars:
+    reverse_zone: "10.168.192.in-addr.arpa"
+    server_name: "dc01"
+    domain_name: "lab.local"
+    
+    server_ip: "192.168.10.230"
+    dhcp_scope_name: "POOL_1"
+    dhcp_subnet: "192.168.10.0"
+    dhcp_mask: "255.255.255.0"
+    dhcp_start_range: "192.168.10.100"
+    dhcp_end_range: "192.168.10.200"
+    
+  tasks:
+  
+    # --- DNS ---
+    - name: Créer la zone DNS inversée
+      ansible.windows.win_dns_zone:
+        name: "{{ reverse_zone }}"
+        type: Primary
+        replication: Domain
+        dynamic_update: secure
+        state: present
+
+    # --- DHCP ---
+    # --- RÔLES ---
+    - name: Installer DHCP
+      ansible.windows.win_feature:
+        name:
+          - DHCP
+          - RSAT-ADDS
+          - RSAT-AD-PowerShell
+          - RSAT-DHCP
+        state: present
+        include_management_tools: yes
+       
+    - name: Autoriser et configurer DHCP
+      ansible.windows.win_shell: |
+        Add-DhcpServerInDC -DnsName "{{ server_name }}.{{ domain_name }}" -ErrorAction SilentlyContinue
+
+        if (!(Get-DhcpServerv4Scope -ScopeId {{ dhcp_subnet }} -ErrorAction SilentlyContinue)) {
+          Add-DhcpServerv4Scope -Name "{{ dhcp_scope_name }}" `
+            -StartRange {{ dhcp_start_range }} `
+            -EndRange {{ dhcp_end_range }} `
+            -SubnetMask {{ dhcp_mask }} `
+            -State Active
+
+          Set-DhcpServerv4OptionValue -ScopeId {{ dhcp_subnet }} `
+            -DnsServer {{ server_ip }} `
+            -Router 192.168.10.1
+        }

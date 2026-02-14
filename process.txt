@@ -1,0 +1,68 @@
+-> Installation ansible : python3 -m pip install ansible
+
+-> Installation de la completion ansible : python3 -m pip install argcomplete; activate-global-python-argcomplete
+
+-> Ansible est un outil de gestion des configurations qui automatise le deploiement des apps et la livraison continue des mises a jour.
+    ** Utilites : 
+    	- provisioning
+    	- configuration
+    	- deploiement 
+    	
+-> Pour la config de mon AD : 
+    ** Faire l'inventaire
+       - Test de connection avec le module win_ping : ansible windows -i inventory.yml -m win_ping (necessite la biblio pywinrm de python)
+       
+    ** Playbook installation & Promotion controlleur AD
+       - install_ad.yml : ansible-playbook -i inventory.ini install_ad.yml
+       - promote_dc.yml : ansible-playbook -i inventory.ini promote_dc.yml
+       
+    ** Playbook Installation et Configuration DNS, DHCP
+       - configure_dns_dhcp.yml
+    
+🔹 1️⃣ DHCP
+
+DHCP (Dynamic Host Configuration Protocol)
+
+Permet au serveur de distribuer automatiquement des adresses IP aux clients du réseau.
+
+Indispensable si tu veux gérer un réseau d’entreprise ou un lab complet sans config manuelle sur chaque poste.
+
+🔹 2️⃣ RSAT-ADDS
+
+RSAT Active Directory Domain Services
+
+RSAT = Remote Server Administration Tools
+
+Permet d’avoir les outils d’administration Active Directory sur le serveur ou une machine cliente.
+
+Inclut : gestion des utilisateurs, groupes, OU, domaines, etc.
+
+🔹 3️⃣ RSAT-AD-PowerShell
+
+RSAT pour administration AD via PowerShell
+
+Ajoute les cmdlets PowerShell pour gérer Active Directory :
+
+New-ADUser
+
+Get-ADDomain
+
+Install-ADDSDomainController
+
+Indispensable pour automatiser AD avec Ansible ou scripts PowerShell.
+
+🔹 4️⃣ RSAT-DHCP
+
+RSAT pour administration DHCP à distance
+
+Permet de configurer et gérer les scopes DHCP, baux, réservations depuis le serveur ou une machine distante.
+    
+   ** Playbook OU & Users
+      - struc_uo_user.yml
+    
+    
+    
+    
+    
+    
+    

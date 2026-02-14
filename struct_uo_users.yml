@@ -1,0 +1,46 @@
+---
+- name: Déploiement Windows Server – UO & USERS
+  hosts: windows
+  gather_facts: no
+
+  collections:
+    - ansible.windows
+    - microsoft.ad
+
+  vars:
+    # Domaine
+    domain_name: "lab.local"
+    server_name: "dc01"
+    user_password: "WinServer#24"
+    base_ou_path: "DC=lab,DC=local"
+
+  tasks:
+
+    # --- STRUCTURE AD ---
+    - name: Créer OU racine
+      microsoft.ad.ou:
+        name: "Services"
+        path: "{{ base_ou_path }}"
+        state: present
+
+    - name: Créer les sous-OUs
+      microsoft.ad.ou:
+        name: "{{ item }}"
+        path: "OU=Services,{{ base_ou_path }}"
+        state: present
+      loop:
+        - Techniciens
+        - Informaticiens
+
+    - name: Créer les utilisateurs AD
+      microsoft.ad.user:
+        name: "{{ item.name }}"
+        sam_account_name: "{{ item.name }}"
+        path: "OU={{ item.ou }},OU=Services,{{ base_ou_path }}"
+        password: "{{ user_password }}"
+        enabled: true
+        state: present
+      loop:
+        - { name: cherubin, ou: Techniciens }
+        - { name: tshienda, ou: Informaticiens }
+        
