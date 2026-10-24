@@ -1,0 +1,7 @@
+---
+# 1. Copier ce fichier :   cp vault.yml.example vault.yml
+# 2. Renseigner les valeurs
+# 3. Chiffrer :            ansible-vault encrypt group_vars/windows/vault.yml
+vault_ansible_password: "<mot de passe du compte Administrator>"
+vault_safe_mode_password: "<mot de passe DSRM du contrôleur de domaine>"
+vault_user_password: "<mot de passe initial des utilisateurs AD>"

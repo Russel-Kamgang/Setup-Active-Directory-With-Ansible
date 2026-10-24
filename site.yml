@@ -1,0 +1,7 @@
+---
+# Déploiement complet, dans l'ordre :
+#   ansible-playbook -i inventory.ini site.yml --ask-vault-pass
+- import_playbook: install_ad.yml
+- import_playbook: promote_dc.yml
+- import_playbook: configure_dns_dhcp.yml
+- import_playbook: struct_uo_users.yml

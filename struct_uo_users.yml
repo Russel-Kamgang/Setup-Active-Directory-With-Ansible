@@ -11,7 +11,7 @@
     # Domaine
     domain_name: "lab.local"
     server_name: "dc01"
-    user_password: "WinServer#24"
+    user_password: "{{ vault_user_password }}"
     base_ou_path: "DC=lab,DC=local"
 
   tasks:

@@ -25,7 +25,7 @@
     - name: Créer la forêt et promouvoir en DC
       domain:
         dns_domain_name: "{{ domain_name }}"
-        safe_mode_password: "WinServer#22"
+        safe_mode_password: "{{ vault_safe_mode_password }}"
         install_dns: yes       # installe DNS automatiquement
         reboot: yes            # redémarrage automatique si nécessaire
         forest_mode: "Default"

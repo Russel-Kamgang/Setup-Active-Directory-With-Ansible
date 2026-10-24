@@ -1,0 +1,3 @@
+---
+# Le mot de passe WinRM est lu depuis le fichier chiffré vault.yml
+ansible_password: "{{ vault_ansible_password }}"
